@@ -51,6 +51,10 @@ class ProductAssistant:
         self.total_cost = 0.0
 
     def ask(self, question: str) -> Reply:
+        question = question.strip()
+        if not question:
+            raise ValueError("question could not be empty")
+        
         messages = [
             {"role": "system", "content": self.system},
             *self.history,
@@ -69,7 +73,7 @@ class ProductAssistant:
         
         text = response.choices[0].message.content
         cost = reply_cost(response.usage.prompt_tokens, response.usage.completion_tokens)
-        self.total_cost += cost
+        self.total_cost = round(self.total_cost + cost, 2)
 
         self.history.append({"role": "user", "content": question})
         self.history.append({"role": "assistant", "content": text})
