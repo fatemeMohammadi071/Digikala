@@ -47,11 +47,12 @@ class ProductAssistant:
         self.system = system_prompt(product)
         self.temperature = temperature
         self.max_tokens = max_tokens
-        self.history = [{"role": "system", "content": self.system}]
+        self.history: list[dict] = []
         self.total_cost = 0.0
 
     def ask(self, question: str) -> Reply:
         messages = [
+            {"role": "system", "content": self.system},
             *self.history,
             {"role": "user", "content": question}
             ]
@@ -65,8 +66,10 @@ class ProductAssistant:
             )
         except openai.APIError as error:
             raise AssistantError(str(error)) from error
+        
         text = response.choices[0].message.content
         cost = reply_cost(response.usage.prompt_tokens, response.usage.completion_tokens)
+        self.total_cost += cost
 
         self.history.append({"role": "user", "content": question})
         self.history.append({"role": "assistant", "content": text})
