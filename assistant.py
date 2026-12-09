@@ -61,8 +61,8 @@ class ProductAssistant:
             response = self.client.chat.completions.create(
                 model=self.model,
                 messages=messages,
-                temperature=1.0,
-                max_completion_tokens=1000,
+                temperature=self.temperature,
+                max_completion_tokens=self.max_tokens,
             )
         except openai.APIError as error:
             raise AssistantError(str(error)) from error
