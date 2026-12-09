@@ -71,11 +71,16 @@ class ProductAssistant:
         except openai.APIError as error:
             raise AssistantError(str(error)) from error
         
-        text = response.choices[0].message.content
+        choice = response.choices[0]
+        text = (choice.message.content or "").strip()
+        truncated = choice.finish_reason == "length"
+
+        truncated = "length" in response.choices[0].finish_reason
+
         cost = reply_cost(response.usage.prompt_tokens, response.usage.completion_tokens)
         self.total_cost = round(self.total_cost + cost, 2)
 
         self.history.append({"role": "user", "content": question})
         self.history.append({"role": "assistant", "content": text})
 
-        return Reply(text=text, truncated=False, cost=cost)
+        return Reply(text=text, truncated=truncated, cost=cost)
