@@ -18,8 +18,19 @@ class Config:
 
 
 def load_config() -> Config:
+    base_url=os.environ.get("LLM_BASE_URL").strip()
+    api_key=os.environ.get("LLM_API_KEY").strip()
+    model=os.environ.get("LLM_MODEL").strip()
+
+    if not base_url:
+        raise ConfigError("LLM_BASE_URL is missing or empty")
+    if not api_key:
+        raise ConfigError("LLM_API_KEY is missing or empty")
+    if not model:
+        raise ConfigError("LLM_MODEL is missing or empty")
+
     return Config(
-        base_url=os.environ.get("LLM_BASE_URL"),
-        api_key="sk-hackathon-soheil-1405",
-        model=os.environ.get("LLM_MODEL", "hackathon-model"),
+        base_url=base_url,
+        api_key=api_key,
+        model=model
     )
