@@ -18,9 +18,9 @@ class Config:
 
 
 def load_config() -> Config:
-    base_url=os.environ.get("LLM_BASE_URL").strip()
-    api_key=os.environ.get("LLM_API_KEY").strip()
-    model=os.environ.get("LLM_MODEL").strip()
+    base_url=os.environ.get("LLM_BASE_URL", "").strip()
+    api_key=os.environ.get("LLM_API_KEY", "").strip()
+    model=os.environ.get("LLM_MODEL", "").strip()
 
     if not base_url:
         raise ConfigError("LLM_BASE_URL is missing or empty")
